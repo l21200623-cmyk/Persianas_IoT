@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Persianas IoT - Administración</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-cream">
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-cream-900 shadow-sm sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-semibold text-ink" href="index.html">Persianas IoT</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link text-ink" href="index.html">Control</a></li>
+          <li class="nav-item"><a class="nav-link text-ink" href="monitor.html">Monitoreo</a></li>
+          <li class="nav-item"><a class="nav-link active text-ink" href="admin.html">Administración</a></li>
+          <li class="nav-item ms-lg-3">
+            <button id="themeToggle" class="btn btn-outline-primary btn-sm" type="button">🌙 Dark</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+    <h2 class="text-center mb-4 text-ink">Administración</h2>
+
+    <!-- Card única: Persiana nueva -->
+    <div class="row g-3">
+      <div class="col-12 col-md-8 col-lg-6 mx-auto">
+        <div class="card card-cream h-100 shadow-sm border-0">
+          <div class="card-body text-center">
+            <h5 class="card-title mb-3 text-ink">Persiana nueva</h5>
+            <img src="images/0.png" alt="Persiana nueva" class="img-fluid rounded mb-3 border-cream" style="max-height:220px;">
+            <p class="mb-1 text-ink"><strong>% de Apertura:</strong> —</p>
+            <p class="text-muted mb-3" style="font-size:.9rem"><strong>Última actualización:</strong> —</p>
+            <div class="d-grid">
+              <!-- ABRE MODAL (mismo diseño) -->
+              <button id="btnNew" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#recordModal">
+                ➕ Registrar dispositivo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Buscador para editar / eliminar -->
+    <div class="card card-cream shadow-sm border-0 mt-4">
+      <div class="card-body">
+        <h3 class="h5 text-ink mb-3">Buscar dispositivo existente</h3>
+        <div class="row g-2 align-items-center">
+          <div class="col-12 col-md-8">
+            <input id="searchInput" class="form-control" placeholder="Escribe nombre (p. ej. Persiana Recamara1...)" />
+          </div>
+          <div class="col-12 col-md-4 d-grid d-md-flex gap-2">
+            <button id="btnSearch" class="btn btn-outline-primary">Buscar</button>
+            <button id="btnReload" class="btn btn-outline-secondary">Refrescar lista</button>
+          </div>
+        </div>
+        <div id="searchResults" class="list-group mt-3"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-cream-900 text-ink text-center p-3 mt-4 shadow-sm">
+    <p class="mb-0 small">Desarrollado por Brandon PM © 2025</p>
+  </footer>
+
+  <!-- Modal Crear/Editar -->
+  <div class="modal fade" id="recordModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content card-cream">
+        <div class="modal-header">
+          <h5 class="modal-title text-ink" id="modalTitle">Registrar dispositivo</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <form id="recordForm" class="modal-body needs-validation" novalidate>
+          <input type="hidden" id="recId" />
+          <div class="mb-2">
+            <label class="form-label text-ink">Nombre del dispositivo</label>
+            <input id="recName" class="form-control" placeholder="Ej. Persiana Terraza" required />
+            <div class="invalid-feedback">Escribe un nombre.</div>
+          </div>
+          <div class="mb-2">
+            <label class="form-label text-ink">IP</label>
+            <input id="recIP" class="form-control" placeholder="187.234.238.163" required />
+            <div class="invalid-feedback">Escribe una IP.</div>
+          </div>
+          <div class="mb-1">
+            <label class="form-label text-ink">Fecha (opcional)</label>
+            <input id="recDate" type="datetime-local" class="form-control" />
+            <div class="form-text">Si lo dejas vacío, se usa ahora (ISO).</div>
+          </div>
+          <div class="d-flex justify-content-end gap-2 mt-3">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/theme.js" defer></script>
+  <!-- Bootstrap antes de admin.js para cerrar modal por JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/admin.js" defer></script>
+</body>
+</html>

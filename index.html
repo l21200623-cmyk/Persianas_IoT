@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Persianas IoT - Control</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Tema -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-cream">
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-cream-900 shadow-sm sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-semibold text-ink" href="index.html">Persianas IoT</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link text-ink" href="index.html">Control</a></li>
+          <li class="nav-item"><a class="nav-link text-ink" href="monitor.html">Monitoreo</a></li>
+          <li class="nav-item"><a class="nav-link text-ink" href="admin.html">Administración</a></li>
+          <li class="nav-item ms-lg-3">
+            <button id="themeToggle" class="btn btn-outline-primary btn-sm" type="button">🌙 Dark</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenido -->
+  <main class="container my-4">
+    <h2 class="text-center mb-4 text-ink">Control de Persianas</h2>
+
+    <!-- Formulario -->
+    <div class="card card-cream p-3 mb-4 shadow-sm border-0">
+      <form id="persianaForm" class="row g-3 needs-validation" novalidate>
+        <div class="col-md-4">
+          <label for="deviceName" class="form-label text-ink">Persiana</label>
+          <select id="deviceName" class="form-select" required>
+            <option value="" selected disabled>Selecciona...</option>
+            <option value="Persiana Sala">Persiana Sala</option>
+            <option value="Persiana Recamara1">Persiana Recamara1</option>
+            <option value="Persiana Recamara2">Persiana Recamara2</option>
+            <option value="Persiana Recamara3">Persiana Recamara3</option>
+            <option value="Persiana Cocina">Persiana Cocina</option>
+            <option value="Persiana Terraza">Persiana Terraza</option>
+          </select>
+          <div class="invalid-feedback">Debes seleccionar un dispositivo.</div>
+        </div>
+
+        <div class="col-md-4">
+          <label for="status" class="form-label text-ink">% de Apertura</label>
+          <select id="status" class="form-select" required>
+            <option value="" selected disabled>Selecciona...</option>
+            <option value="0%">0%</option>
+            <option value="20%">20%</option>
+            <option value="40%">40%</option>
+            <option value="60%">60%</option>
+            <option value="80%">80%</option>
+            <option value="100%">100%</option>
+          </select>
+          <div class="invalid-feedback">Debes seleccionar un estado.</div>
+        </div>
+
+        <div class="col-md-4 align-self-end">
+          <button type="submit" class="btn btn-primary w-100">Actualizar Estado</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Imagen dinámica -->
+    <div class="text-center mb-4" id="statusImage">
+      <img src="images/0.png" alt="Persiana" class="img-fluid rounded shadow-sm border-cream" style="max-height:250px;">
+    </div>
+
+    <!-- Últimos registros -->
+    <div class="card card-cream shadow-sm border-0">
+      <div class="card-body">
+        <h3 class="h5 mb-3 text-ink">Últimos 5 registros</h3>
+        <div class="table-responsive">
+          <table class="table table-striped align-middle" id="recordsTable">
+            <thead class="table-cream-head">
+              <tr>
+                <th>ID</th>
+                <th>Persiana</th>
+                <th>% de Apertura</th>
+                <th>IP</th>
+                <th>Fecha</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-cream-900 text-ink text-center p-3 mt-4 shadow-sm">
+    <p class="mb-0 small">Desarrollado por Brandon PM © 2025</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/theme.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+/* =========================
+   Paleta Cream (modo Light)
+   ========================= */
+:root {
+  /* Cream */
+  --cream-50:  #FFFCF6;
+  --cream-100: #FFF9EE;
+  --cream-200: #FFF5E4;
+  --cream-300: #FDEED2;
+  --cream-400: #F7E4BC;
+  --cream-500: #EED9A7;
+  --cream-600: #E1C78C;
+
+  /* Tipografía */
+  --ink:   #2E2A24;   /* texto principal */
+  --muted: #6B685F;   /* texto secundario */
+
+  /* Acentos */
+  --accent:       #C89B3C; /* dorado suave */
+  --accent-hover: #B6882F;
+
+  /* Bootstrap overrides */
+  --bs-body-bg: var(--cream-50);
+  --bs-body-color: var(--ink);
+  --bs-primary: var(--accent);
+  --bs-link-color: var(--accent);
+  --bs-link-hover-color: var(--accent-hover);
+}
+
+/* =========================
+   Paleta Dark
+   ========================= */
+:root[data-theme="dark"] {
+  /* Mapeo a tonos oscuros */
+  --cream-50:  #0f0f0f; /* body */
+  --cream-100: #141414; /* navbar/cards */
+  --cream-200: #191919; /* headers/accordion */
+  --cream-300: #222222; /* borders suaves */
+  --cream-400: #2a2a2a;
+  --cream-500: #333333;
+  --cream-600: #3d3d3d;
+
+  --ink:   #ECE9E3; /* texto claro */
+  --muted: #BDB7AC;
+
+  /* Acentos (ligeramente más vivos en dark) */
+  --accent:       #D4AF37;
+  --accent-hover: #BD9B2F;
+
+  --bs-body-bg: var(--cream-50);
+  --bs-body-color: var(--ink);
+  --bs-primary: var(--accent);
+  --bs-link-color: var(--accent);
+  --bs-link-hover-color: var(--accent-hover);
+}
+
+/* =========================
+   Utilidades y componentes
+   ========================= */
+.bg-cream     { background-color: var(--cream-50) !important; }
+.bg-cream-900 { background-color: var(--cream-100) !important; }
+.text-ink     { color: var(--ink) !important; }
+
+.card-cream { background-color: var(--cream-100); }
+.border-cream { border: 1px solid var(--cream-300); }
+
+/* Botón primario */
+.btn-primary {
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-bg: var(--accent-hover);
+  --bs-btn-hover-border-color: var(--accent-hover);
+  --bs-btn-active-bg: var(--accent-hover);
+  --bs-btn-active-border-color: var(--accent-hover);
+  --bs-btn-focus-shadow-rgb: 200, 155, 60;
+}
+
+/* Botón outline (toggle tema) */
+.btn-outline-primary {
+  --bs-btn-color: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-bg: var(--accent);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-border-color: var(--accent);
+  --bs-btn-active-bg: var(--accent);
+  --bs-btn-active-border-color: var(--accent);
+  --bs-btn-focus-shadow-rgb: 200, 155, 60;
+}
+
+/* Tabla */
+.table-cream-head th {
+  background-color: var(--cream-200);
+  color: var(--ink);
+  border-bottom: 1px solid var(--cream-300);
+}
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+  --bs-table-accent-bg: var(--cream-100);
+}
+
+/* Navbar textos */
+.navbar-light .navbar-brand,
+.navbar-light .nav-link {
+  color: var(--ink);
+}
+.navbar-light .nav-link.active,
+.navbar-light .nav-link:focus,
+.navbar-light .nav-link:hover {
+  color: var(--accent-hover);
+}
+
+/* Hamburguesa visible en Dark */
+:root[data-theme="dark"] .navbar-toggler { border-color: rgba(255,255,255,0.25); }
+:root[data-theme="dark"] .navbar-toggler-icon { filter: invert(1) grayscale(1); }
+
+/* Footer y espacio inferior */
+footer { width: 100%; }
+body { padding-bottom: 72px; }
+
+/* Inputs */
+.form-select,
+.form-control {
+  background-color: var(--cream-50);
+  border: 1px solid var(--cream-300);
+  color: var(--ink);
+}
+.form-select:focus,
+.form-control:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 .25rem rgba(200,155,60,.15);
+}
+
+/* Accordion */
+.accordion-button {
+  background-color: var(--cream-100);
+  color: var(--ink);
+}
+.accordion-button:not(.collapsed) {
+  color: var(--ink);
+  background-color: var(--cream-200);
+  box-shadow: inset 0 -1px 0 var(--cream-300);
+}
+.accordion-item {
+  border-color: var(--cream-300);
+}
+/* =========================
+   Fix contraste en modo DARK
+   ========================= */
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .accordion,
+:root[data-theme="dark"] .accordion-button,
+:root[data-theme="dark"] .table,
+:root[data-theme="dark"] .table th,
+:root[data-theme="dark"] .table td,
+:root[data-theme="dark"] .nav-link,
+:root[data-theme="dark"] .navbar-brand {
+  color: var(--ink) !important; /* texto claro en dark */
+}
+
+/* Navbar light por clase, pero colores del modo dark */
+:root[data-theme="dark"] .navbar-light .navbar-brand,
+:root[data-theme="dark"] .navbar-light .nav-link {
+  color: var(--ink) !important;
+}
+
+:root[data-theme="dark"] .text-muted {
+  color: var(--muted) !important;
+}
+
+/* Encabezado de tablas en dark (sutil) */
+:root[data-theme="dark"] .table-cream-head th {
+  background-color: var(--cream-200);
+  color: var(--ink);
+  border-bottom: 1px solid var(--cream-300);
+}
+
+/* Toggler icon visible en dark */
+:root[data-theme="dark"] .navbar-toggler-icon { filter: invert(1) grayscale(1); }
